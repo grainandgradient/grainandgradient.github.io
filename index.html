@@ -10,12 +10,11 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #f7f4ef;
-      --card-bg: #ffffff;
-      --text-main: #2c241d;
-      --text-muted: #6e6257;
-      --accent: #8b5a2b;
-      --border-color: #e6dfd5;
+      --bg-color: #FAF2E4;
+      --text-main: #4A2C16;
+      --text-muted: #785A42;
+      --accent: #B36B28;
+      --bar-track: #E8DBC5;
     }
 
     * {
@@ -32,29 +31,25 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 24px;
     }
 
     .container {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 48px 36px;
-      max-width: 520px;
+      max-width: 640px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(44, 36, 29, 0.06);
     }
 
     .logo {
-      max-width: 280px;
+      max-width: 520px;
+      width: 100%;
       height: auto;
-      margin: 0 auto 20px auto;
+      margin: 0 auto 24px auto;
       display: block;
     }
 
     .divider {
-      width: 50px;
+      width: 60px;
       height: 2px;
       background-color: var(--accent);
       margin: 0 auto 28px auto;
@@ -62,9 +57,10 @@
 
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 500;
-      margin-bottom: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
     }
 
     p {
@@ -75,12 +71,13 @@
     }
 
     .progress-bar {
+      max-width: 340px;
       width: 100%;
       height: 4px;
-      background-color: var(--border-color);
+      background-color: var(--bar-track);
       border-radius: 4px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin: 0 auto 20px auto;
     }
 
     .progress-fill {
@@ -97,7 +94,7 @@
     a {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 400;
+      font-weight: 500;
       border-bottom: 1px solid transparent;
       transition: border-color 0.2s ease;
     }
@@ -109,7 +106,7 @@
 </head>
 <body>
   <div class="container">
-    <img src="logo.png" alt="Grain &amp; Gradient" class="logo" />
+    <img src="logo.png" alt="Grain &amp; Gradient - Reviving the Past. Shaping the Future." class="logo" />
     <div class="divider"></div>
     <h1>Website Coming Soon</h1>
     <p>Taking you to our main page now...</p>
