@@ -15,6 +15,8 @@ main{max-width:880px;margin:auto;padding:24px 16px;display:grid;gap:16px;grid-te
 header{grid-column:1/-1}h1{margin:0;font-size:1.7rem}h2{margin:0 0 10px;font-size:1rem}p{margin:4px 0;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a{color:var(--accent)}
+#calc{grid-column:1/-1;display:grid;gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media (max-width:640px){#calc{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -27,7 +29,7 @@ a{color:var(--accent)}
 <div id="v-signed" class="acct" hidden><span id="who"></span><button type="button" id="signout">Sign out</button></div>
 <div id="v-guest" class="acct"><button type="button" data-go="signin">Sign in</button><button type="button" data-go="signup">Sign up</button><span>to save projects to your account</span></div>
 <p id="authmsg" role="status"></p></section>
-<style>[hidden]{display:none!important}.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acct input{width:220px;max-width:100%}main.gate>nav,main.gate>#form,main.gate>aside,main.gate>#saved,main.gate>header p{display:none!important}</style>
+<style>[hidden]{display:none!important}.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acct input{width:220px;max-width:100%}main.gate>nav,main.gate>#calc,main.gate>#saved,main.gate>header p{display:none!important}</style>
 <nav style="grid-column:1/-1"><div class="tabs" role="tablist"><button type="button" role="tab" id="tabcalc" aria-selected="true">Calculator</button><button type="button" role="tab" id="tabsaved" aria-selected="false">Saved projects</button></div><p id="status" role="status">Loading your saved projects…</p></nav>
 <style>.tabs{display:flex;gap:8px}.tabs [aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}</style>
 <style>
@@ -41,6 +43,7 @@ select{width:auto;max-width:100%}
 button{font:inherit;cursor:pointer;background:none;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
+<div id="calc">
 <div id="form">
 <section><h2>Project</h2>
 <div class="row"><input id="pname" class="n" aria-label="Project name" placeholder="Project name" maxlength="80"><button id="save" type="button" disabled>Save</button><button id="new" type="button">New</button></div></section>
@@ -77,6 +80,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-varian
 <section><h2>Your costs per item</h2><dl id="break"></dl></section>
 <section><h2>Test a price</h2><label>I'd charge ($)<input id="mine" type="number" min="0" step="1"></label><p id="verdict"></p></section>
 </aside>
+</div>
 <section id="saved" hidden style="grid-column:1/-1"><h2>Saved projects</h2><p id="empty">No saved projects yet. Name one on the Calculator tab and click Save.</p><div id="list"></div></section>
 <footer style="grid-column:1/-1;margin-top:24px;font-size:.85rem;color:var(--mute)">
 <p>Suggested prices are estimates based on the numbers you enter. They aren't financial or tax advice. Check current platform fees, taxes and similar listings before you set a price. Use at your own risk.</p>
@@ -204,7 +208,7 @@ function useBrowser(){
   try{projects=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
   const write=next=>{localStorage.setItem(K,JSON.stringify(next));projects=next;render()};
   store={put:async(id,p)=>write({...projects,[id]:p}),remove:async id=>{const n={...projects};delete n[id];write(n)}};
-  render();ready('Projects are saved in this browser only.');
+  render();ready('Guest projects are saved in this browser only.');
 }
 const SUPABASE_URL='https://cnzvhgowqajjlosqcszf.supabase.co';
 const SUPABASE_KEY='sb_publishable_Fw7GKYq4tbCauq_UeGngpQ__rYsdzvA';
